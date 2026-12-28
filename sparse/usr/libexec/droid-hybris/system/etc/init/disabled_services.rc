@@ -2,6 +2,15 @@ service surfaceflinger /system/bin/surfaceflinger_HYBRIS_DISABLED
     override
     disabled
 
+# zygote crash-loops here and destabilizes hwservicemanager; not needed.
+service zygote /system/bin/app_process64_HYBRIS_DISABLED
+    override
+    disabled
+
+service zygote_secondary /system/bin/app_process32_HYBRIS_DISABLED
+    override
+    disabled
+
 service cameraserver /system/bin/cameraserver_HYBRIS_DISABLED
     override
     disabled
