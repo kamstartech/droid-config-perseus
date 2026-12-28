@@ -82,6 +82,9 @@ fi
 # Debug: verify hardware nodes are visible
 log "Hardware bridge verification: $(ls -l /dev/hwbinder /dev/input/event0 2>/dev/null | tr '\n' ' ')"
 
+# Record binder major:minor numbers, to spot nodes created with the wrong minor
+log "Binder device nodes: $(ls -l /dev/binder /dev/hwbinder /dev/vndbinder /dev/binder_guest /dev/hwbinder_guest /dev/vndbinder_guest 2>&1 | tr '\n' ' ')"
+
 # Pre-exec environment diagnostics
 log "=== pre-exec diagnostics ==="
 log "  /sys/fs/selinux: $(ls /sys/fs/selinux 2>&1 | head -2 | tr '\n' ' ')"

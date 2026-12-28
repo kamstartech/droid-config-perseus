@@ -55,7 +55,7 @@ ExecStart=/bin/sh /usr/local/sbin/kaos-droid-hal-init.sh
 # generation), poll for HWComposer readiness, send sd_notify READY, then
 # wait for droid-hal-init to exit -- the same shape SailfishOS's
 # droid-hal-startup.sh uses. Full WLAN bring-up alone has taken minutes in
-# prior testing this project (see kaos/SESSION_HANDOFF_2026-09-21.md's noted
+# prior testing this project (see kaos/docs/handoffs/SESSION_HANDOFF_2026-09-21.md's noted
 # ~17-19 min stall) -- TimeoutStartSec covers the whole run, not just setup.
 TimeoutStartSec=300
 

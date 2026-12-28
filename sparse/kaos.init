@@ -138,6 +138,15 @@ adapt_boot() {
         log "boot: started persistent kmsg logger (pid $!)"
     fi
 
+    # Record the mount tree systemd inherits, to debug the Kali cold-boot mount crash
+    if [ -r /proc/self/mountinfo ]; then
+        {
+            echo "=== /proc/self/mountinfo at kaos.init (post pivot_root, pre-exec) ==="
+            cat /proc/self/mountinfo
+        } > /var/log/kaos-mountinfo-precommit.log 2>&1
+        log "boot: captured /proc/self/mountinfo pre-systemd-exec"
+    fi
+
     # Make systemd itself as verbose as possible and point it at kmsg
     # (which the logger above is now capturing) rather than relying on
     # journald's own on-disk write path -- the thing that just failed to
@@ -361,7 +370,7 @@ GDBEOF
             # phoc's swapchain allocation against the DRM render node always
             # failed, root-caused this session to a genuine missing
             # KGSL<->DRM interop bridge that never existed in this tree --
-            # see kaos/SESSION_HANDOFF_2026-09-23.md). The hwcomposer
+            # see kaos/docs/handoffs/SESSION_HANDOFF_2026-09-23.md). The hwcomposer
             # backend (our wlroots-hwcomposer fork, hybris/mw/wlroots-
             # hwcomposer) renders through the real Android HWComposer HIDL
             # service via libhybris instead, the same approach SailfishOS's
