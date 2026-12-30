@@ -319,6 +319,12 @@ if ! grep -q '^dir\.system = /usr/bin/\?$' /linkerconfig/ld.config.txt 2>/dev/nu
         || log "WARN: failed to patch dir.system rule into linkerconfig"
 fi
 
+# Android mounts /proc with hidepid=2, which makes polkit refuse every request
+if grep -q '^proc /proc .*hidepid=' /proc/mounts; then
+    mount -o remount,hidepid=0 /proc 2>/dev/null \
+        && log "made /proc readable for polkit" || log "WARN: /proc remount failed"
+fi
+
 # selinuxfs: confirmed live this kernel's SELinux really is enforcing and
 # /sys/fs/selinux exists as a kernel-provided mountpoint directory
 # regardless -- but nothing in this distro's own boot ever mounts the
