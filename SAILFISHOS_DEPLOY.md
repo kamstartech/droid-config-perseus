@@ -85,12 +85,9 @@ adb shell "rm -f /data/local/tmp/sfe-perseus-5.1.0.11.tar.bz2"
 #    "sailfish" in the trampoline ROM selector.
 adb reboot  # then power-cycle the device (complete off → on)
 
-# NOTE: `reboot hybridos,sailfish` (warm trampoline --primary handover via
-# multirom_boot_hybridos / hybridos_switch_root) is the OTHER boot path and
-# is still the "default way": it does NOT execute /kaos.init and instead
-# MS_MOVE-relocates Android's already-mounted partitions into the distro
-# rootfs. Making that warm path also kaos-way (run /kaos.init before
-# handover) is a TODO — see docs/exec-plans/tech-debt-tracker.md (TRD-043).
+# NOTE: since 2026-12-30 (tested on the phone)
+# `reboot hybridos,sailfish` is a full restart on this same path, so it also
+# runs /kaos.init. It only skips the ROM selector.
 ```
 
 ### Post-Boot Verification
