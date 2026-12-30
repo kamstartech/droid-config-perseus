@@ -159,6 +159,9 @@ fi
 # droid-hal-startup.sh's own generate_apex_linkerconfigs() call is
 # unconditionally BEFORE its own equivalent ctl.start loop for exactly this
 # reason; ours was backwards.
+# Android's init.rc makes /tmp private to its shell user; phosh needs it to load icons
+chmod 1777 /tmp && chown root:root /tmp && log "opened /tmp to all users again"
+
 mkdir -p /data/misc/camera
 chmod 0771 /data/misc/camera
 chown system:camera /data/misc/camera 2>/dev/null
