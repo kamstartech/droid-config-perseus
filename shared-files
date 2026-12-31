@@ -1,0 +1,16 @@
+# Files in sparse/ that Kali, Debian and Ubuntu Touch use too: <file in sparse> [<other place in their system>]
+usr/lib/systemd/system/system_root.mount
+usr/lib/systemd/system/system.mount
+usr/lib/systemd/system/vendor.mount
+usr/lib/systemd/system/vendor-firmware_mnt.mount
+usr/lib/systemd/system/vendor-bt_firmware.mount
+usr/lib/systemd/system/system_ext.mount
+usr/lib/systemd/system/product.mount
+usr/lib/systemd/system/odm.mount
+usr/lib/systemd/system/mnt-vendor-persist.mount
+etc/gbinder.conf etc/gbinder.d/90-kaos.conf
+usr/share/droid-config-perseus/binder.conf etc/ofono/binder.conf
+etc/ofono/binder.d/dual-sim.conf
+etc/systemd/system/service.d/kaos-procfs.conf
+etc/systemd/user/dbus.service.d/10-kaos-no-selinux.conf
+etc/systemd/user/dbus.service.d/10-kaos-no-selinux.conf etc/systemd/system/dbus.service.d/10-kaos-no-selinux.conf

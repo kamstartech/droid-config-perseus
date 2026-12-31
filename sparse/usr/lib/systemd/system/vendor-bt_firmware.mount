@@ -3,6 +3,7 @@ Description=Droid mount for /vendor/bt_firmware
 After=vendor.mount
 Requires=vendor.mount
 Before=local-fs.target
+ConditionPathExists=!/etc/kaos-overlay-active
 
 [Mount]
 What=/dev/sde24
